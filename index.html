@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#04030a">
+  <meta name="description" content="TRANCE DRIFT — a hypnotic one-thumb tunnel game made of light, fractals and afterimages.">
+  <title>TRANCE DRIFT</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2304030a'/%3E%3Ccircle cx='50' cy='50' r='28' fill='none' stroke='%236ff7ff' stroke-width='3'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%23ffc86b'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%2304030a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="title" data-quality="2">
+  <div id="app">
+    <canvas id="game" aria-label="Trance Drift playfield"></canvas>
+
+    <div class="fx vignette" aria-hidden="true"></div>
+    <div class="fx grain" aria-hidden="true"></div>
+    <div class="fx scanlines" aria-hidden="true"></div>
+
+    <header id="hud">
+      <div class="hud-corner hud-left">
+        <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause" data-action="pause">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn sound-btn" type="button" data-action="sound" aria-label="Mute sound" aria-pressed="true">
+          <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="score-block">
+        <div id="score" aria-live="off">0</div>
+        <div id="combo-wrap">
+          <span id="combo-mult">x1</span>
+          <span class="combo-track"><i id="combo-bar"></i></span>
+        </div>
+      </div>
+
+      <div class="hud-corner hud-right">
+        <div id="lives" role="img" aria-label="Focus remaining: 3"></div>
+      </div>
+    </header>
+
+    <div id="hint" aria-hidden="true"><span>drag</span> to drift</div>
+
+    <section id="screen-title" class="screen is-open" aria-label="Title">
+      <div class="title-panel">
+        <div class="eye-mark" aria-hidden="true"><i></i></div>
+        <p class="eyebrow">a hypnotic drift</p>
+        <h1><span>TRANCE</span><span class="accent">DRIFT</span></h1>
+        <p class="lede">Slip through the eye.<br>Gather the light. Let the void pass.</p>
+        <button id="start-btn" class="primary" type="button">Enter the trance</button>
+        <p class="micro">drag anywhere &middot; one thumb &middot; endless</p>
+        <p class="best-chip">BEST <b id="title-best">0</b></p>
+        <div class="setting-row">
+          <button class="setting" type="button" data-action="sound" aria-pressed="true">
+            <span class="setting-dot"></span><span data-label>Sound on</span>
+          </button>
+          <button class="setting" type="button" data-action="motion" aria-pressed="false">
+            <span class="setting-dot"></span><span data-label>Motion full</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-pause" class="screen" aria-label="Paused">
+      <div class="panel">
+        <p class="eyebrow">suspended</p>
+        <h2>STILLNESS</h2>
+        <p class="panel-copy">The tunnel waits. So does the eye.</p>
+        <button id="resume-btn" class="primary" type="button">Resume</button>
+        <button id="restart-btn" class="ghost" type="button">Restart run</button>
+        <button id="pause-home-btn" class="ghost" type="button">Back to the eye</button>
+        <div class="setting-row">
+          <button class="setting" type="button" data-action="sound" aria-pressed="true">
+            <span class="setting-dot"></span><span data-label>Sound on</span>
+          </button>
+          <button class="setting" type="button" data-action="motion" aria-pressed="false">
+            <span class="setting-dot"></span><span data-label>Motion full</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-over" class="screen" aria-label="Run over">
+      <div class="panel">
+        <div class="eye-mark is-small" aria-hidden="true"><i></i></div>
+        <p class="eyebrow">the eye closes</p>
+        <h2>TRANCE BROKEN</h2>
+        <div class="result-grid">
+          <div><span>score</span><strong id="final-score">0</strong></div>
+          <div><span>best</span><strong id="final-best">0</strong></div>
+        </div>
+        <p id="new-best" class="new-best" hidden>New best</p>
+        <button id="retry-btn" class="primary" type="button">Drift again</button>
+        <button id="home-btn" class="ghost" type="button">Back to the eye</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js" defer></script>
+</body>
+</html>

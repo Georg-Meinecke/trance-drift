@@ -1,0 +1,10 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Local test artifacts
+phone-qr.png
+mobile-check.html
+responsive-check.html
