@@ -4,7 +4,9 @@ A hypnotic one-thumb tunnel runner for the browser. Slip through a fractal eye, 
 
 No Flash plugin, no build step, no dependencies — just Canvas 2D and Web Audio.
 
-## Run it
+**Play online:** https://georg-meinecke.github.io/trance-drift/
+
+## Run it locally
 
 Open `index.html` directly, or serve the folder for the most reliable storage/audio behaviour:
 
